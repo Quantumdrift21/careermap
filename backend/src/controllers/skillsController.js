@@ -37,4 +37,27 @@ const analyzeGap = async (req, res) => {
   }
 };
 
-module.exports = { getSkills, addSkill, analyzeGap };
+const removeSkill = async (req, res) => {
+  const { skillId } = req.params;
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      { $pull: { skills: { _id: skillId } } },
+      { new: true }
+    ).select('skills');
+    res.json(user.skills);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+const getHistory = async (req, res) => {
+  try {
+    const history = await SkillGap.find({ userId: req.user.id }).sort({ analyzedAt: -1 }).limit(20);
+    res.json(history);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = { getSkills, addSkill, analyzeGap, removeSkill, getHistory };

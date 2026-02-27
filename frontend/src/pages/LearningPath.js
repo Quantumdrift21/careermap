@@ -1,11 +1,15 @@
 import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { learningPathAPI } from '../services/api';
 
 export default function LearningPath() {
   const [path, setPath] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    learningPathAPI.get().then(({ data }) => setPath(data));
+    learningPathAPI.get()
+      .then(({ data }) => setPath(data))
+      .finally(() => setLoading(false));
   }, []);
 
   const completeStep = async (stepId) => {
@@ -13,23 +17,64 @@ export default function LearningPath() {
     setPath(data);
   };
 
-  if (!path) return <p>No learning path yet. Run a Skill Gap Analysis first.</p>;
+  if (loading) return <p className="text-muted">Loading…</p>;
+
+  if (!path) return (
+    <>
+      <div className="page-header">
+        <h1>My Learning Path</h1>
+      </div>
+      <div className="card" style={{ textAlign: 'center', padding: 40 }}>
+        <p className="text-muted" style={{ marginBottom: 16 }}>No learning path yet.</p>
+        <Link to="/skills" className="btn primary">Run Skill Gap Analysis</Link>
+      </div>
+    </>
+  );
+
+  const stepsComplete = path.steps.filter(s => s.completed).length;
 
   return (
-    <div>
-      <h1>Learning Path: {path.targetRole}</h1>
-      <p>Progress: {path.progress}%</p>
-      <div style={{ background: '#eee', height: 20, borderRadius: 10 }}>
-        <div style={{ background: '#4CAF50', width: `${path.progress}%`, height: '100%', borderRadius: 10 }} />
+    <>
+      <div className="page-header">
+        <h1>Learning Path</h1>
+        <p>Target role: <strong>{path.targetRole}</strong></p>
       </div>
-      <ul>
-        {path.steps.map(step => (
-          <li key={step._id} style={{ textDecoration: step.completed ? 'line-through' : 'none' }}>
-            <strong>{step.skill}</strong> — {step.resource} ({step.resourceType}, ~{step.estimatedHours}h)
-            {!step.completed && <button onClick={() => completeStep(step._id)}>Mark Complete</button>}
-          </li>
-        ))}
-      </ul>
-    </div>
+
+      <div className="card mb-2">
+        <div className="flex justify-between items-center mb-1">
+          <span className="card-title" style={{ marginBottom: 0 }}>Overall Progress</span>
+          <span style={{ fontWeight: 700, color: 'var(--success)' }}>{path.progress}%</span>
+        </div>
+        <div className="progress-wrap">
+          <div className="progress-bar" style={{ width: `${path.progress}%` }} />
+        </div>
+        <p className="progress-label">{stepsComplete} of {path.steps.length} steps completed</p>
+      </div>
+
+      <div className="card">
+        <div className="card-title">Steps</div>
+        <ul className="skill-list">
+          {path.steps.map(step => (
+            <li key={step._id} className="skill-item" style={{ opacity: step.completed ? 0.6 : 1 }}>
+              <div style={{ flex: 1 }}>
+                <div style={{ fontWeight: 600, fontSize: 14, textDecoration: step.completed ? 'line-through' : 'none' }}>
+                  {step.skill}
+                </div>
+                <div className="text-muted text-sm">
+                  {step.resource} · {step.resourceType} · ~{step.estimatedHours}h
+                </div>
+              </div>
+              {step.completed ? (
+                <span className="badge badge-advanced">Done</span>
+              ) : (
+                <button className="secondary" style={{ fontSize: 12, padding: '4px 12px' }} onClick={() => completeStep(step._id)}>
+                  Mark Complete
+                </button>
+              )}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
   );
 }

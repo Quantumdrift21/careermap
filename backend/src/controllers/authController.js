@@ -42,4 +42,18 @@ const getProfile = async (req, res) => {
   }
 };
 
-module.exports = { register, login, getProfile };
+const updateProfile = async (req, res) => {
+  const { name, university, major } = req.body;
+  try {
+    const user = await User.findByIdAndUpdate(
+      req.user.id,
+      { ...(name && { name }), ...(university !== undefined && { university }), ...(major !== undefined && { major }) },
+      { new: true }
+    ).select('-password');
+    res.json(user);
+  } catch (err) {
+    res.status(500).json({ message: err.message });
+  }
+};
+
+module.exports = { register, login, getProfile, updateProfile };
