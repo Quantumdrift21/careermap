@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mini Live Webcam Feed</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Mini Live Webcam Feed</h1>
+
+    <div class="webcam-wrapper">
+      <video id="webcam" autoplay playsinline muted></video>
+      <div class="overlay" id="overlay">
+        <span>Camera Off</span>
+      </div>
+      <div class="status-dot" id="statusDot"></div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn btn-start">Start Camera</button>
+      <button id="stopBtn" class="btn btn-stop" disabled>Stop Camera</button>
+      <button id="snapshotBtn" class="btn btn-snapshot" disabled>Take Snapshot</button>
+    </div>
+
+    <div class="snapshot-section" id="snapshotSection" style="display:none;">
+      <h2>Snapshot</h2>
+      <canvas id="snapshotCanvas"></canvas>
+      <br />
+      <a id="downloadLink" class="btn btn-download" download="snapshot.png">Download Snapshot</a>
+    </div>
+
+    <div class="info-bar">
+      <span id="resolutionInfo">Resolution: —</span>
+      <span id="deviceInfo">Device: —</span>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

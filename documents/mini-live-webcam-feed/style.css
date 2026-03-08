@@ -1,0 +1,188 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f0f1a;
+  color: #e0e0e0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.container {
+  text-align: center;
+  padding: 2rem;
+  max-width: 700px;
+  width: 100%;
+}
+
+h1 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: #a78bfa;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Webcam wrapper */
+.webcam-wrapper {
+  position: relative;
+  display: inline-block;
+  border: 3px solid #4c1d95;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #1a1a2e;
+  box-shadow: 0 0 30px rgba(139, 92, 246, 0.4);
+}
+
+video {
+  display: block;
+  width: 480px;
+  max-width: 100%;
+  height: 360px;
+  object-fit: cover;
+  border-radius: 8px;
+  transform: scaleX(-1); /* mirror effect */
+}
+
+/* Overlay shown when camera is off */
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 15, 26, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  color: #6b7280;
+  border-radius: 8px;
+  transition: opacity 0.3s;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+/* Live status dot */
+.status-dot {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #374151;
+  border: 2px solid #1f2937;
+  transition: background 0.3s;
+}
+
+.status-dot.live {
+  background: #ef4444;
+  box-shadow: 0 0 8px rgba(239, 68, 68, 0.8);
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* Controls */
+.controls {
+  margin-top: 1.5rem;
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s, opacity 0.2s;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: #7c3aed;
+  color: #fff;
+}
+
+.btn-start:not(:disabled):hover {
+  background: #6d28d9;
+}
+
+.btn-stop {
+  background: #dc2626;
+  color: #fff;
+}
+
+.btn-stop:not(:disabled):hover {
+  background: #b91c1c;
+}
+
+.btn-snapshot {
+  background: #0891b2;
+  color: #fff;
+}
+
+.btn-snapshot:not(:disabled):hover {
+  background: #0e7490;
+}
+
+.btn-download {
+  background: #059669;
+  color: #fff;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 0.75rem;
+}
+
+.btn-download:hover {
+  background: #047857;
+}
+
+/* Snapshot section */
+.snapshot-section {
+  margin-top: 2rem;
+}
+
+.snapshot-section h2 {
+  font-size: 1.1rem;
+  margin-bottom: 0.75rem;
+  color: #a78bfa;
+}
+
+#snapshotCanvas {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 2px solid #4c1d95;
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.3);
+}
+
+/* Info bar */
+.info-bar {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
